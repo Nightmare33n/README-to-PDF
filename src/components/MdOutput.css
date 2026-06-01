@@ -1,0 +1,53 @@
+.output-panel { display: flex; flex-direction: column; }
+
+.file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.file-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.file-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 400px;
+}
+.file-meta {
+  font-size: 12px;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+  background: var(--btn-bg);
+  border: 1px solid var(--border-muted);
+  border-radius: 20px;
+  padding: 1px 8px;
+}
+
+.progress-wrap {
+  padding: 16px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-track {
+  height: 4px;
+  background: var(--border-muted);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width .2s ease;
+}
+.progress-label { font-size: 12px; color: var(--fg-muted); }
+
+.editor-shell--output { flex: none; height: 400px; }
+.md-textarea--output  { width: 100%; height: 100%; }

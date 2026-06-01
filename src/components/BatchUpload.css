@@ -1,0 +1,75 @@
+.batch-wrap { display: flex; flex-direction: column; }
+
+.batch-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .12s;
+  text-align: center;
+}
+.batch-drop:hover,
+.batch-drop--over { background: rgba(31,111,235,.05); }
+.batch-drop--over { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.batch-drop-icon { color: var(--fg-subtle); }
+.batch-drop-text { font-size: 13px; color: var(--fg-muted); }
+.batch-drop-hint { font-size: 12px; color: var(--fg-subtle); }
+
+.batch-list { max-height: 380px; overflow-y: auto; }
+
+.batch-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-muted);
+  font-size: 13px;
+  transition: background .1s;
+}
+.batch-item:last-child { border-bottom: none; }
+.batch-item--done  { opacity: .75; }
+.batch-item--error { background: rgba(218,54,51,.06); }
+
+.batch-file-icon { color: var(--fg-subtle); flex-shrink: 0; }
+.batch-filename  { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.batch-size      { font-size: 11px; color: var(--fg-subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.batch-status { font-size: 12px; font-weight: 600; width: 20px; text-align: center; flex-shrink: 0; }
+.batch-status--pending    { color: var(--fg-subtle); }
+.batch-status--done       { color: var(--green-text); }
+.batch-status--error      { color: #f85149; }
+.batch-status--converting { display: flex; align-items: center; justify-content: center; }
+
+.batch-remove {
+  background: none;
+  border: none;
+  color: var(--fg-subtle);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity .12s, color .12s;
+}
+.batch-item:hover .batch-remove { opacity: 1; }
+.batch-remove:hover { color: #f85149; }
+
+.batch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.batch-footer-info    { font-size: 12px; color: var(--fg-subtle); }
+.batch-footer-actions { display: flex; gap: 8px; align-items: center; }
+.batch-done-text      { color: var(--green-text); font-weight: 600; }
+
+.spinner--sm { width: 11px; height: 11px; border-width: 1.5px; }
